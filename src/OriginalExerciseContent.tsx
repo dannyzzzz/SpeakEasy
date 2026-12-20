@@ -1,7 +1,7 @@
 import { useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, Eraser, PenLine, ZoomIn, ZoomOut } from 'lucide-react'
 import type { OriginalExercise } from './originalExercises'
-import sourcePdf from '../עידן - תירגול.pdf?url'
+import sourcePdf from '../תרגול.pdf?url'
 
 type Point = { x: number; y: number }
 type Stroke = Point[]

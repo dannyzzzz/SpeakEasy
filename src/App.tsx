@@ -5,7 +5,7 @@ import {
   Mic, Pause, Play, RotateCcw, ShieldCheck, SkipForward, Sparkles,
   Square, TrendingUp, Volume2, X,
 } from 'lucide-react'
-import sourcePdf from '../עידן - תירגול.pdf?url'
+import sourcePdf from '../תרגול.pdf?url'
 import { categories, exercises, inventory, type CategoryId, type Exercise, type ExerciseId } from './data'
 import { originalExercises, type OriginalExercise, type SourceSummary } from './originalExercises'
 import OriginalExerciseContent from './OriginalExerciseContent'
@@ -15,8 +15,8 @@ type Screen = 'home' | 'library' | 'progress' | 'source'
 type PracticeExercise = Exercise | OriginalExercise
 type Completion = { exerciseId: ExerciseId | OriginalExercise['id']; date: string }
 type Session = { endAt: number; duration: number }
-const STORAGE_KEY = 'speakeasy-idan-progress-v1'
-const DURATION_KEY = 'speakeasy-idan-duration-v1'
+const STORAGE_KEY = 'speakeasy-progress-v1'
+const DURATION_KEY = 'speakeasy-duration-v1'
 const colors = [
   { name: 'כחול', value: '#688be8' }, { name: 'ורוד', value: '#ee9cab' },
   { name: 'ירוק', value: '#81c5a5' }, { name: 'צהוב', value: '#f4cc70' },
@@ -299,7 +299,7 @@ function App() {
 
   return <div className="app-shell" dir="rtl">
     <aside className="sidebar">
-      <button className="brand" onClick={() => navigate('home')} aria-label="SpeakEasy, לדף הבית"><span className="brand-mark"><AudioLines size={22} /></span><span><b>SpeakEasy</b><small>FOR IDAN</small></span></button>
+      <button className="brand" onClick={() => navigate('home')} aria-label="SpeakEasy, לדף הבית"><span className="brand-mark"><AudioLines size={22} /></span><span><b>SpeakEasy</b><small>מרחב לדיבור</small></span></button>
       <div className="nav-label">המרחב שלי</div>
       <nav className="navigation" aria-label="ניווט ראשי">
         <button className={screen === 'home' && !exercise ? 'active' : ''} onClick={() => navigate('home')}><House size={19} /> דף הבית</button>
@@ -307,11 +307,11 @@ function App() {
         <button className={screen === 'progress' && !exercise ? 'active' : ''} onClick={() => navigate('progress')}><TrendingUp size={19} /> ההתקדמות שלי</button>
         <button className={screen === 'source' && !exercise ? 'active' : ''} onClick={() => navigate('source')}><BookOpen size={19} /> חומר המקור</button>
       </nav>
-      <div className="sidebar-bottom"><div className="side-note"><Sparkles size={18} /><strong>מתקדמים בקצב שלך</strong><p>כל רגע של תרגול הוא רגע בשבילך.</p></div><div className="profile"><span className="avatar">ע</span><span><strong>המרחב של עידן</strong><small>נעים שבאת!</small></span><Heart size={17} /></div></div>
+      <div className="sidebar-bottom"><div className="side-note"><Sparkles size={18} /><strong>מתקדמים בקצב שלך</strong><p>כל רגע של תרגול הוא רגע בשבילך.</p></div><div className="profile"><span className="avatar">S</span><span><strong>המרחב שלך</strong><small>נעים שבאת!</small></span><Heart size={17} /></div></div>
     </aside>
 
     <div className="main-wrap">
-      <header className="topbar"><div className="mobile-brand"><span className="brand-mark"><AudioLines size={18} /></span><b>SpeakEasy</b></div><div className="breadcrumb">המרחב של עידן <ChevronLeft size={14} /> <strong>{exercise ? exercise.title : ({ home: 'דף הבית', library: 'ספריית התרגילים', progress: 'ההתקדמות שלי', source: 'חומר המקור' })[screen]}</strong></div><div className="top-right"><span className="privacy-pill"><ShieldCheck size={15} /> המרחב הפרטי שלך</span><span className="avatar small-avatar">ע</span></div></header>
+      <header className="topbar"><div className="mobile-brand"><span className="brand-mark"><AudioLines size={18} /></span><b>SpeakEasy</b></div><div className="breadcrumb">המרחב שלך <ChevronLeft size={14} /> <strong>{exercise ? exercise.title : ({ home: 'דף הבית', library: 'ספריית התרגילים', progress: 'ההתקדמות שלי', source: 'חומר המקור' })[screen]}</strong></div><div className="top-right"><span className="privacy-pill"><ShieldCheck size={15} /> המרחב הפרטי שלך</span><span className="avatar small-avatar">S</span></div></header>
       <main className="main-content">
         {message && <div className="banner" role="status"><span>{message}</span><button aria-label="סגירה" onClick={() => setMessage('')}><X size={17} /></button></div>}
         {sessionFinished && <div className="banner success" role="status"><span>הזמן שבחרת הסתיים. כל הכבוד שהקדשת זמן לעצמך! אפשר להמשיך או לעצור כאן.</span><button aria-label="סגירה" onClick={() => setSessionFinished(false)}><X size={17} /></button></div>}
@@ -333,7 +333,7 @@ function App() {
             <div className="exercise-actions"><button className="button primary" onClick={complete}><Check size={18} /> סיימתי לתרגל</button><button className="button ghost" onClick={() => { setExercise(null); if ('speechSynthesis' in window) window.speechSynthesis.cancel() }}><SkipForward size={18} /> לדלג הפעם</button></div>
           </div><aside className="exercise-aside"><div className="aside-icon"><Heart size={22} /></div><h3>אין לאן למהר</h3><p>אפשר לעצור, לדלג או לעשות הפסקה בכל רגע. התרגול הוא בשבילך.</p><div className="aside-divider" /><strong>רוצים לראות את המקור?</strong><p>{'pages' in exercise ? 'תקציר ההוראות מופיע לצד התרגיל. אפשר לעיין בדפים הזמינים בקובץ המקור.' : 'הפעילות כאן חדשה. תקציר נפרד מפנה לתרגיל קשור במסמך.'}</p><a href={`${sourcePdf}#page=${'pages' in exercise ? exercise.pages[0] : exercise.sourcePage}`} target="_blank" rel="noreferrer">פתיחת עמוד המקור <ArrowDownLeft size={15} /></a></aside></div>
         </div> : screen === 'home' ? <>
-          <section className="hero"><div className="hero-copy"><div className="hero-tag"><Sparkles size={14} /> המקום שלך לדבר בחופשיות</div><h1>היי עידן, <span>טוב שבאת!</span></h1><p>כמה דקות לעצמך, בקצב שלך.<br />מוכנים לצאת לדרך?</p><button className="button primary" onClick={startSession}><Play size={16} fill="currentColor" /> מתחילים לתרגל <ArrowLeft size={17} /></button><div className="hero-foot"><Heart size={15} /> בלי לחץ, בלי ציונים, רק אתה והקצב שלך</div></div><div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sparkle one">✦</div><div className="art-sparkle two">✳</div><div className="art-bubble bubble-back"><i /><i /><i /></div><div className="art-bubble bubble-front"><AudioLines size={74} strokeWidth={1.6} /></div><div className="art-heart"><Heart size={23} fill="currentColor" /></div></div></section>
+          <section className="hero"><div className="hero-copy"><div className="hero-tag"><Sparkles size={14} /> המקום שלך לדבר בחופשיות</div><h1>היי, <span>טוב שבאת!</span></h1><p>כמה דקות לעצמך, בקצב שלך.<br />מוכנים לצאת לדרך?</p><button className="button primary" onClick={startSession}><Play size={16} fill="currentColor" /> מתחילים לתרגל <ArrowLeft size={17} /></button><div className="hero-foot"><Heart size={15} /> בלי לחץ, בלי ציונים, רק אתה והקצב שלך</div></div><div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sparkle one">✦</div><div className="art-sparkle two">✳</div><div className="art-bubble bubble-back"><i /><i /><i /></div><div className="art-bubble bubble-front"><AudioLines size={74} strokeWidth={1.6} /></div><div className="art-heart"><Heart size={23} fill="currentColor" /></div></div></section>
           <div className="dashboard-row"><section className="daily-card"><div className="card-title-row"><div><span className="section-kicker">קצת זמן בשבילך</span><h2>התרגול היומי שלך</h2></div><span className="icon-box lavender"><Clock3 size={21} /></span></div><p>בחר כמה זמן מתאים לך היום. אפשר לעצור בכל רגע.</p><div className="daily-controls"><label htmlFor="duration">משך התרגול</label><select id="duration" value={duration} onChange={event => saveDuration(Number(event.target.value))}>{[5, 10, 15, 20].map(value => <option key={value} value={value}>{value} דקות</option>)}</select><button className="button dark" onClick={startSession}>בוא נתחיל <ArrowLeft size={16} /></button></div></section>
             <section className="today-card"><div className="card-title-row"><div><span className="section-kicker">כל צעד נחשב</span><h2>היום שלך</h2></div><span className="icon-box mint"><TrendingUp size={21} /></span></div><div className="today-number">{todayCount}<span> תרגולים שהושלמו</span></div><p>לא משנה כמה, העיקר שהקדשת לעצמך זמן.</p><button className="text-link" onClick={() => navigate('progress')}>להתקדמות שלי <ArrowLeft size={15} /></button></section></div>
           <div className="section-heading"><div><span className="section-kicker">מוכנים לבחור?</span><h2>מה בא לך לתרגל היום?</h2><p>כל התרגילים מחכים לך כאן, פשוט בחר מה שמעניין אותך.</p></div><button className="text-link" onClick={() => { setFilter('all'); navigate('library') }}>לכל התרגילים <ArrowLeft size={16} /></button></div>
@@ -356,7 +356,7 @@ function App() {
           <div className="inventory">{inventory.map(item => <section key={item.title}><div><h2>{item.title}</h2><p>{item.detail}</p></div><div className="page-links"><span>עמודים בקובץ:</span>{item.pages.map(page => <a key={page} href={`${sourcePdf}#page=${page}`} target="_blank" rel="noreferrer">{page}</a>)}</div></section>)}</div>
           <p className="source-disclaimer">מספרי העמודים מתייחסים לסדר הדפים בקובץ, לא למספרי העמודים המודפסים.</p>
         </>}
-        <footer><span>נבנה באהבה לעידן <Heart size={13} /></span><span><ShieldCheck size={14} /> פרטי ונשאר אצלך</span></footer>
+        <footer><span>נבנה באהבה <Heart size={13} /></span><span><ShieldCheck size={14} /> פרטי ונשאר אצלך</span></footer>
       </main>
     </div>
     <nav className="mobile-nav" aria-label="ניווט ראשי בנייד"><button className={screen === 'home' && !exercise ? 'active' : ''} onClick={() => navigate('home')}><House size={20} /><span>בית</span></button><button className={screen === 'library' || exercise ? 'active' : ''} onClick={() => { setFilter('all'); navigate('library') }}><Library size={20} /><span>תרגילים</span></button><button className={screen === 'progress' && !exercise ? 'active' : ''} onClick={() => navigate('progress')}><TrendingUp size={20} /><span>התקדמות</span></button><button className={screen === 'source' && !exercise ? 'active' : ''} onClick={() => navigate('source')}><BookOpen size={20} /><span>המקור</span></button></nav>
